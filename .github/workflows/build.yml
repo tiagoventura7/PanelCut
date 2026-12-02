@@ -31,7 +31,7 @@ jobs:
           path: PanelCut-Windows.zip
 
   macos:
-    runs-on: macos-latest
+    runs-on: macos-15-intel   # pool Intel: os runners arm64 estão sem capacidade; o build continua Universal
     steps:
       - uses: actions/checkout@v5
       - name: "Configure (Universal: Apple Silicon + Intel)"
