@@ -1,0 +1,74 @@
+# PanelCut
+
+Efeito FFGL gratuito para **Resolume Arena / Avenue 7+** (Windows e macOS) que recorta o vídeo em painéis geométricos animados, gerados em tempo real. Não precisa de máscaras pré-renderizadas.
+
+![preview](docs/preview.png)
+
+## Parâmetros
+
+| Grupo | Parâmetro | O que faz |
+|---|---|---|
+| Panels | **Shape** | Arch, Rect, Ellipse, Diamond, Triangle |
+| | **Count** | Número de painéis (1–64) |
+| | **Height** | Altura máxima (fracção da altura do frame) |
+| | **Height Variation** | 0 = todos iguais; 1 = alturas muito irregulares |
+| | **Seed** | Gera outro conjunto de alturas (e de ordem aleatória) |
+| | **Width** | Largura total ocupada pelos painéis |
+| | **Gap** | Espaço entre painéis |
+| | **Align** | Bottom / Center / Top (no Top as formas ficam viradas para baixo) |
+| | **Roundness (Rect)** | Cantos arredondados no Rect |
+| | **Edge Softness** | Suaviza a borda |
+| Image | **Fit** | *Continuous*: os painéis são janelas para o mesmo vídeo · *Per Panel*: cada painel mostra o frame inteiro (sem deformar) · *Slice*: cada painel mostra uma fatia vertical do vídeo |
+| Reveal | **Reveal** | 0 → 1 abre os painéis um a um (bom para mapear num fader MIDI) |
+| | **Reveal Order** | Left, Right, Center Out, Edges In, Random |
+| | **Reveal Style** | Rise (sobe), Fade, Scale |
+| | **Stagger** | 0 = todos ao mesmo tempo; 1 = um de cada vez |
+| | **Wobble / Wobble Speed** | Alturas a oscilar continuamente |
+| Look | **Outline / Outline Color** | Contorno (cor + opacidade) — fica bem como moldura de painel LED |
+| | **Background** | Black, Transparent (mostra a layer de baixo), Dimmed |
+| | **Dim Amount** | Intensidade do fundo no modo Dimmed |
+
+Todas as medidas são relativas à altura do frame, por isso o layout é igual no preview e no output final.
+
+## Instalar
+
+Descarrega o zip da tua plataforma em **Releases** (ou em **Actions → último build → Artifacts**).
+
+- **Windows:** copia `PanelCut.dll` para `Documentos\Resolume Arena\Extra Effects` (ou outra pasta configurada em *Preferences → Video → Plugins*).
+- **macOS:** copia `PanelCut.bundle` para `~/Documents/Resolume Arena/Extra Effects`. Se o macOS bloquear o plugin por ter sido descarregado da internet:
+  ```
+  xattr -dr com.apple.quarantine ~/Documents/Resolume\ Arena/Extra\ Effects/PanelCut.bundle
+  ```
+
+Reinicia o Resolume. O efeito aparece como **PanelCut** na lista de efeitos.
+
+## Compilar
+
+Precisa de CMake ≥ 3.20. O FFGL SDK é descarregado automaticamente.
+
+```bash
+# Windows (Visual Studio 2022)
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release        # → build/Release/PanelCut.dll
+
+# macOS (Universal: Apple Silicon + Intel)
+cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+cmake --build build --config Release        # → build/Release/PanelCut.bundle
+```
+
+O GitHub Actions (`.github/workflows/build.yml`) compila as duas versões em cada push. Ao criar uma tag `v*` (ex.: `git tag v1.0.0 && git push --tags`), publica uma Release com os dois zips.
+
+## Testar sem Resolume (Linux)
+
+`tests/testhost.c` é um host FFGL mínimo (EGL headless) que carrega o plugin, aplica parâmetros e grava o resultado. Foi assim que se gerou `docs/preview.png`:
+
+```bash
+sudo apt install libglew-dev libegl-dev
+cmake -S . -B build && cmake --build build
+cd tests && gcc testhost.c -o testhost -lGLEW -lEGL -lGL -ldl
+python3 render.py ../docs/preview.png      # precisa de numpy e pillow; usa tests/input.png
+```
+
+## Licença
+
+Código próprio sob licença MIT. Usa o [FFGL SDK](https://github.com/resolume/ffgl) da Resolume (licença própria, ver o repositório do SDK).
