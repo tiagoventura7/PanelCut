@@ -14,9 +14,9 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -S . -B build -A x64
       - name: Build
         run: cmake --build build --config Release
       - name: Package
@@ -25,7 +25,7 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item build/Release/PanelCut.dll dist/
           Compress-Archive -Path dist/PanelCut.dll -DestinationPath PanelCut-Windows.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: PanelCut-Windows
           path: PanelCut-Windows.zip
@@ -33,7 +33,7 @@ jobs:
   macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: "Configure (Universal: Apple Silicon + Intel)"
         run: >
           cmake -S . -B build -G Xcode
@@ -48,7 +48,7 @@ jobs:
           lipo -info "$BUNDLE/Contents/MacOS/PanelCut"
           mkdir -p dist && cp -R "$BUNDLE" dist/
           cd dist && ditto -c -k --keepParent PanelCut.bundle ../PanelCut-macOS.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: PanelCut-macOS
           path: PanelCut-macOS.zip
@@ -58,7 +58,7 @@ jobs:
     needs: [ windows, macos ]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: artifacts
       - uses: softprops/action-gh-release@v2

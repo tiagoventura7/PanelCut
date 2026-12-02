@@ -47,8 +47,8 @@ Reinicia o Resolume. O efeito aparece como **PanelCut** na lista de efeitos.
 Precisa de CMake ≥ 3.20. O FFGL SDK é descarregado automaticamente.
 
 ```bash
-# Windows (Visual Studio 2022)
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+# Windows (Visual Studio 2022 ou mais recente)
+cmake -S . -B build -A x64
 cmake --build build --config Release        # → build/Release/PanelCut.dll
 
 # macOS (Universal: Apple Silicon + Intel)
