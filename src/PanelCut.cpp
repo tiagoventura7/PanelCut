@@ -45,6 +45,8 @@ public:
 		// (no fim da lista para não mudar os índices dos parâmetros da v1.0.0)
 		Add( ParamRange::Create( "CircleRound", 1.0f, { 0.0f, 1.0f } ), "Roundness (Circle)", "Panels" );
 
+		Add( ParamOption::Create( "CircleBox", { { "Square" }, { "Fill Panel" } }, 0 ), "Circle Box", "Panels" );
+
 		SetFragmentShader( kPanelCutFragment );
 	}
 

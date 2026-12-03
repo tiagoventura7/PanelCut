@@ -11,13 +11,14 @@ Efeito FFGL gratuito para **Resolume Arena / Avenue 7+** (Windows e macOS) que r
 | Panels | **Shape** | Arch, Rect, Ellipse, Diamond, Triangle, Circle |
 | | **Count** | Número de painéis (1–64) |
 | | **Height** | Altura máxima (fracção da altura do frame) |
-| | **Height Variation** | 0 = todos iguais; 1 = alturas muito irregulares |
+| | **Height Variation** | 0 = todos iguais; 1 = alturas muito irregulares (ignorado com Count 1) |
 | | **Seed** | Gera outro conjunto de alturas (e de ordem aleatória) |
 | | **Width** | Largura total ocupada pelos painéis |
 | | **Gap** | Espaço entre painéis |
 | | **Align** | Bottom / Center / Top (no Top as formas ficam viradas para baixo) |
 | | **Roundness (Rect)** | Cantos arredondados no Rect |
-| | **Roundness (Circle)** | Só no Circle: 1 = círculo, valores menores = quadrado com cantos arredondados, 0 = quadrado. O tamanho é o lado mais curto do painel |
+| | **Roundness (Circle)** | Só no Circle: raio dos cantos. 1 = círculo (ou cápsula em Fill Panel), valores menores = cantos arredondados, 0 = cantos retos |
+| | **Circle Box** | Só no Circle. *Square*: forma quadrada com o lado mais curto do painel (círculos perfeitos). *Fill Panel*: ocupa o painel todo. Para arredondar só os cantos do vídeo: Count 1, Width 1, Height 1, Gap 0, Circle Box = Fill Panel, Roundness ~0.1 |
 | | **Edge Softness** | Suaviza a borda |
 | Image | **Fit** | *Continuous*: os painéis são janelas para o mesmo vídeo · *Per Panel*: cada painel mostra o frame inteiro (sem deformar) · *Slice*: cada painel mostra uma fatia vertical do vídeo |
 | Reveal | **Reveal** | 0 → 1 abre os painéis um a um (bom para mapear num fader MIDI) |

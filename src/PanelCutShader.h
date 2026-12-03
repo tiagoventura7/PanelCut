@@ -64,8 +64,8 @@ float sdArch( vec2 p, vec2 b )
 
 float shapeDist( int shape, vec2 p, vec2 halfSize )
 {
-	if( shape == 5 ) // círculo / quadrado arredondado (a caixa já vem quadrada)
-		return sdBox( p, halfSize, clamp( CircleRound, 0.0, 1.0 ) * halfSize.x );
+	if( shape == 5 ) // círculo / rectângulo de cantos arredondados
+		return sdBox( p, halfSize, clamp( CircleRound, 0.0, 1.0 ) * min( halfSize.x, halfSize.y ) );
 	if( shape == 0 ) return sdArch( p, halfSize );
 	if( shape == 1 ) return sdBox( p, halfSize, Roundness * min( halfSize.x, halfSize.y ) );
 	if( shape == 2 ) return sdEllipse( p, halfSize );
@@ -111,7 +111,7 @@ void main()
 	// --- altura deste painel
 	float sd    = floor( Seed + 0.5 );
 	float r     = hash21( fi, sd );
-	float h     = Height * mix( 1.0, 0.2 + 0.8 * r, HeightVar );
+	float h     = Height * mix( 1.0, 0.2 + 0.8 * r, N > 1 ? HeightVar : 0.0 ); // com 1 painel não há variação
 	h          *= 1.0 + Wobble * 0.5 * sin( time * Speed * 6.2831853 + hash21( fi, sd + 17.0 ) * 6.2831853 );
 	h           = clamp( h, 0.0, 1.0 );
 
@@ -146,10 +146,14 @@ void main()
 	int shape  = int( Shape + 0.5 );
 	if( shape == 5 )
 	{
-		// Circle: caixa quadrada com o lado mais curto do painel, assente na âncora
-		float sq = min( halfS.x, halfS.y );
-		c.y     += align == 0 ? sq - halfS.y : align == 2 ? halfS.y - sq : 0.0;
-		halfS    = vec2( sq );
+		// Circle Box = Square: caixa quadrada com o lado mais curto do painel, assente na âncora.
+		// Circle Box = Fill Panel: ocupa o painel todo (ex.: Count 1 = vídeo com cantos arredondados)
+		if( int( CircleBox + 0.5 ) == 0 )
+		{
+			float sq = min( halfS.x, halfS.y );
+			c.y     += align == 0 ? sq - halfS.y : align == 2 ? halfS.y - sq : 0.0;
+			halfS    = vec2( sq );
+		}
 	}
 
 	if( halfS.x <= 0.0 || halfS.y <= 0.0 )
