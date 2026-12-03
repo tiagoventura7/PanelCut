@@ -11,7 +11,7 @@ public:
 	PanelCut()
 	{
 		// --- Painéis
-		Add( ParamOption::Create( "Shape", { { "Arch" }, { "Rect" }, { "Ellipse" }, { "Diamond" }, { "Triangle" } }, 0 ), "Shape", "Panels" );
+		Add( ParamOption::Create( "Shape", { { "Arch" }, { "Rect" }, { "Ellipse" }, { "Diamond" }, { "Triangle" }, { "Circle" } }, 0 ), "Shape", "Panels" );
 		Add( ParamRange::CreateInteger( "Count", 5, { 1, 64 } ), "Count", "Panels" );
 		Add( ParamRange::Create( "Height", 0.85f, { 0.0f, 1.0f } ), "Height", "Panels" );
 		Add( ParamRange::Create( "HeightVar", 0.5f, { 0.0f, 1.0f } ), "Height Variation", "Panels" );
@@ -42,6 +42,9 @@ public:
 		Add( ParamOption::Create( "Background", { { "Black" }, { "Transparent" }, { "Dimmed" } }, 0 ), "Background", "Look" );
 		Add( ParamRange::Create( "Dim", 0.25f, { 0.0f, 1.0f } ), "Dim Amount", "Look" );
 
+		// (no fim da lista para não mudar os índices dos parâmetros da v1.0.0)
+		Add( ParamRange::Create( "CircleRound", 1.0f, { 0.0f, 1.0f } ), "Roundness (Circle)", "Panels" );
+
 		SetFragmentShader( kPanelCutFragment );
 	}
 
@@ -67,6 +70,6 @@ static PluginInstance p = Effect::CreatePlugin< PanelCut >( [] {
 	info.description  = "Recorta o video em paineis geometricos animados (arco, rect, elipse, losango, triangulo) com reveal, contorno e modos de fit.";
 	info.about        = "PanelCut by Tiago Ventura";
 	info.majorVersion = 1;
-	info.minorVersion = 0;
+	info.minorVersion = 1;
 	return info;
 }() );

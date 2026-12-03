@@ -64,6 +64,8 @@ float sdArch( vec2 p, vec2 b )
 
 float shapeDist( int shape, vec2 p, vec2 halfSize )
 {
+	if( shape == 5 ) // círculo / quadrado arredondado (a caixa já vem quadrada)
+		return sdBox( p, halfSize, clamp( CircleRound, 0.0, 1.0 ) * halfSize.x );
 	if( shape == 0 ) return sdArch( p, halfSize );
 	if( shape == 1 ) return sdBox( p, halfSize, Roundness * min( halfSize.x, halfSize.y ) );
 	if( shape == 2 ) return sdEllipse( p, halfSize );
@@ -141,13 +143,21 @@ void main()
 	vec2 c    = vec2( cx, y0 + h * 0.5 );
 	vec2 halfS = vec2( pw, h ) * 0.5 * scaleK;
 
+	int shape  = int( Shape + 0.5 );
+	if( shape == 5 )
+	{
+		// Circle: caixa quadrada com o lado mais curto do painel, assente na âncora
+		float sq = min( halfS.x, halfS.y );
+		c.y     += align == 0 ? sq - halfS.y : align == 2 ? halfS.y - sq : 0.0;
+		halfS    = vec2( sq );
+	}
+
 	if( halfS.x <= 0.0 || halfS.y <= 0.0 )
 	{
 		fragColor = bg;
 		return;
 	}
 
-	int shape  = int( Shape + 0.5 );
 	vec2 lp    = P - c;
 	if( align == 2 ) lp.y = -lp.y; // painéis pendurados no topo ficam virados para baixo
 	float d    = shapeDist( shape, lp, halfS );

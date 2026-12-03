@@ -8,7 +8,7 @@ Efeito FFGL gratuito para **Resolume Arena / Avenue 7+** (Windows e macOS) que r
 
 | Grupo | Parâmetro | O que faz |
 |---|---|---|
-| Panels | **Shape** | Arch, Rect, Ellipse, Diamond, Triangle |
+| Panels | **Shape** | Arch, Rect, Ellipse, Diamond, Triangle, Circle |
 | | **Count** | Número de painéis (1–64) |
 | | **Height** | Altura máxima (fracção da altura do frame) |
 | | **Height Variation** | 0 = todos iguais; 1 = alturas muito irregulares |
@@ -17,6 +17,7 @@ Efeito FFGL gratuito para **Resolume Arena / Avenue 7+** (Windows e macOS) que r
 | | **Gap** | Espaço entre painéis |
 | | **Align** | Bottom / Center / Top (no Top as formas ficam viradas para baixo) |
 | | **Roundness (Rect)** | Cantos arredondados no Rect |
+| | **Roundness (Circle)** | Só no Circle: 1 = círculo, valores menores = quadrado com cantos arredondados, 0 = quadrado. O tamanho é o lado mais curto do painel |
 | | **Edge Softness** | Suaviza a borda |
 | Image | **Fit** | *Continuous*: os painéis são janelas para o mesmo vídeo · *Per Panel*: cada painel mostra o frame inteiro (sem deformar) · *Slice*: cada painel mostra uma fatia vertical do vídeo |
 | Reveal | **Reveal** | 0 → 1 abre os painéis um a um (bom para mapear num fader MIDI) |
