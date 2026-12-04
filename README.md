@@ -2,7 +2,29 @@
 
 Efeito FFGL gratuito para **Resolume Arena / Avenue 7+** (Windows e macOS) que recorta o vídeo em painéis geométricos animados, gerados em tempo real. Não precisa de máscaras pré-renderizadas.
 
-![preview](docs/preview.png)
+![Reveal: os painéis abrem do centro para fora](docs/reveal.gif)
+
+[**⬇ Descarregar a última versão (Windows e macOS)**](https://github.com/tiagoventura7/PanelCut/releases/latest)
+
+## Formas
+
+![Shapes: Arch, Rect, Ellipse, Diamond, Triangle e Circle](docs/shapes.png)
+
+## Modos de imagem (Fit)
+
+*Continuous*: os painéis são janelas para o mesmo vídeo. *Per Panel*: cada painel mostra o frame inteiro, sem deformar. *Slice*: cada painel mostra uma fatia vertical do vídeo, em sequência.
+
+![Fit: Continuous, Per Panel e Slice](docs/fit.png)
+
+## Circle e cantos arredondados
+
+Com **Circle Box = Fill Panel** e **Count 1**, o PanelCut arredonda só os cantos do vídeo. Com Roundness 1, os painéis ficam em forma de cápsula.
+
+![Circle: círculos, quadrados arredondados, cantos arredondados e cápsulas](docs/circle.png)
+
+## Contorno e fundo
+
+![Outline, fundo transparente e fundo escurecido](docs/look.png)
 
 ## Parâmetros
 
@@ -62,13 +84,14 @@ O GitHub Actions (`.github/workflows/build.yml`) compila as duas versões em cad
 
 ## Testar sem Resolume (Linux)
 
-`tests/testhost.c` é um host FFGL mínimo (EGL headless) que carrega o plugin, aplica parâmetros e grava o resultado. Foi assim que se gerou `docs/preview.png`:
+`tests/testhost.c` é um host FFGL mínimo (EGL headless) que carrega o plugin, aplica parâmetros e grava o resultado. Foi assim que se geraram as imagens deste README:
 
 ```bash
 sudo apt install libglew-dev libegl-dev
 cmake -S . -B build && cmake --build build
 cd tests && gcc testhost.c -o testhost -lGLEW -lEGL -lGL -ldl
-python3 render.py ../docs/preview.png      # precisa de numpy e pillow; usa tests/input.png
+python3 make_input_docs.py && python3 make_docs.py   # precisa de numpy e pillow; grava em docs/
+python3 render.py /tmp/teste.png                     # folha de testes com tests/input.png
 ```
 
 ## Licença
